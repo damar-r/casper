@@ -11,14 +11,17 @@
 a.b{display:inline-block;margin-top:14px;padding:12px 20px;background:#2f6fe4;color:#fff;border-radius:12px;text-decoration:none;font-weight:600}img{width:84px;height:84px;border-radius:18px}</style>
 </head>
 <body>
-<div><img src="apple-touch-icon.png" alt="Casper"><h2>Jejak Casper</h2><p>Membuka Jejak Casper...</p>
+<div><img src="apple-touch-icon.png" alt="Casper"><h2>Jejak Casper</h2>
+<p id="p">Untuk membuat ikon: tekan tombol Share di Safari, lalu pilih <b>Add to Home Screen</b>.</p>
 <a class="b" id="buka" href="#">Buka Jejak Casper</a></div>
 <script>
 // Alamat web app Jejak Casper (bentuk umum /macros/s/..., bisa dibuka akun Gmail maupun akun ruangguru)
 var ALAMAT = 'https://script.google.com/macros/s/AKfycbxFvZ4sPQ-UR-j0uldPbW3OlR0ukfZA-mWQmytfcTa0axYCE8tEqoecw6k4Ve4ql1Vm-g/exec';
 document.getElementById('buka').href = ALAMAT;
-if (/^https:\/\/script\.google\.com\//.test(ALAMAT)) location.replace(ALAMAT);
-else document.querySelector('p').textContent = 'Alamat web app belum diisi.';
+// Kunjungan pertama (tanpa ?go=1): tahan di halaman ini supaya sempat Add to Home Screen. Alamat halaman diubah menjadi ?go=1,
+// sehingga ikon yang dibuat dari halaman ini akan langsung meneruskan ke Jejak Casper saat ditekan.
+if (location.search.indexOf('go=1') >= 0) { location.replace(ALAMAT); }
+else { try { history.replaceState(null, '', location.pathname + '?go=1'); } catch (e) {} }
 </script>
 </body>
 </html>
