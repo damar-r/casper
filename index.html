@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jejak Casper</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<meta name="robots" content="noindex">
+<style>body{font-family:-apple-system,system-ui,sans-serif;background:#f4f6fb;color:#1c2540;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;text-align:center}
+a.b{display:inline-block;margin-top:14px;padding:12px 20px;background:#2f6fe4;color:#fff;border-radius:12px;text-decoration:none;font-weight:600}img{width:84px;height:84px;border-radius:18px}</style>
+</head>
+<body>
+<div><img src="apple-touch-icon.png" alt="Casper"><h2>Jejak Casper</h2><p>Membuka Jejak Casper...</p>
+<a class="b" id="buka" href="#">Buka Jejak Casper</a></div>
+<script>
+// Alamat web app Jejak Casper (bentuk umum /macros/s/..., bisa dibuka akun Gmail maupun akun ruangguru)
+var ALAMAT = 'https://script.google.com/macros/s/AKfycbxFvZ4sPQ-UR-j0uldPbW3OlR0ukfZA-mWQmytfcTa0axYCE8tEqoecw6k4Ve4ql1Vm-g/exec';
+document.getElementById('buka').href = ALAMAT;
+if (/^https:\/\/script\.google\.com\//.test(ALAMAT)) location.replace(ALAMAT);
+else document.querySelector('p').textContent = 'Alamat web app belum diisi.';
+</script>
+</body>
+</html>
